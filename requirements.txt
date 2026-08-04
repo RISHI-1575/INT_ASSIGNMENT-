@@ -1,0 +1,17 @@
+# OrbitDesk Support Agent — Python dependencies
+# Install with:  .venv/bin/pip install -r requirements.txt
+
+# --- Orchestration (the graph engine) ---
+langgraph
+
+# --- Hugging Face models (run locally) ---
+transformers            # loads + runs the Qwen language model
+sentence-transformers   # loads + runs the MiniLM embedding model
+torch                   # math engine underneath the models (uses Apple MPS)
+
+# --- Deterministic checks / testing ---
+jsonschema              # validate output against output_schema.json
+pytest                  # automated routing test
+
+# --- Optional demo UI (only for the video; safe to skip) ---
+streamlit

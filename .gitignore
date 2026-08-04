@@ -1,0 +1,29 @@
+# --- Python virtual environment (rebuilt from requirements.txt) ---
+.venv/
+venv/
+
+# --- Python caches / compiled files ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Hugging Face model cache (large, machine-specific) ---
+.cache/
+hf_cache/
+*.safetensors
+*.bin
+
+# --- Rendered artifacts / logs we don't need in git ---
+*.pdf
+*.log
+outputs/*.pdf
+
+# --- OS / editor junk ---
+.DS_Store
+.idea/
+.vscode/
+
+# --- AI-assistant files (keep the repo free of them) ---
+.claude/
+CLAUDE.md

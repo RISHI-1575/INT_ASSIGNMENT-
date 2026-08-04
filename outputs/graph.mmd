@@ -1,0 +1,35 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	retrieve(retrieve)
+	triage(triage)
+	generate(generate)
+	verify(verify)
+	bump_retry(bump_retry)
+	clarify(clarify)
+	escalate(escalate)
+	safe_response(safe_response)
+	safe_failure(safe_failure)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> retrieve;
+	bump_retry --> generate;
+	generate --> verify;
+	retrieve --> triage;
+	triage -. &nbsp;requires_clarification&nbsp; .-> clarify;
+	triage -. &nbsp;requires_escalation&nbsp; .-> escalate;
+	triage -. &nbsp;answerable&nbsp; .-> generate;
+	triage -. &nbsp;out_of_scope&nbsp; .-> safe_response;
+	verify -. &nbsp;done&nbsp; .-> __end__;
+	verify -. &nbsp;retry&nbsp; .-> bump_retry;
+	verify -. &nbsp;fail&nbsp; .-> safe_failure;
+	clarify --> __end__;
+	escalate --> __end__;
+	safe_failure --> __end__;
+	safe_response --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

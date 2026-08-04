@@ -1,0 +1,43 @@
+{
+  "device": "mps",
+  "dtype": "torch.float16",
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4",
+  "llm_model": "Qwen/Qwen2.5-3B-Instruct@aa8e72537993",
+  "load_time_s": {
+    "embedder": 0.16,
+    "llm": 0.99
+  },
+  "avg_latency_s": 10.78,
+  "per_question": [
+    {
+      "id": "Q-001",
+      "classification": "answerable",
+      "latency_s": 32.44,
+      "path": "retrieve -> triage -> generate -> verify -> bump_retry -> generate -> verify"
+    },
+    {
+      "id": "Q-002",
+      "classification": "answerable",
+      "latency_s": 4.96,
+      "path": "retrieve -> triage -> generate -> verify"
+    },
+    {
+      "id": "Q-003",
+      "classification": "requires_clarification",
+      "latency_s": 2.77,
+      "path": "retrieve -> triage -> clarify"
+    },
+    {
+      "id": "Q-004",
+      "classification": "answerable",
+      "latency_s": 12.2,
+      "path": "retrieve -> triage -> generate -> verify"
+    },
+    {
+      "id": "Q-005",
+      "classification": "out_of_scope",
+      "latency_s": 1.55,
+      "path": "retrieve -> triage -> safe_response"
+    }
+  ]
+}
